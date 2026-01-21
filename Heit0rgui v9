@@ -1,0 +1,140 @@
+-- heit0rgui v9
+-- by heit0rkidd
+
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local lp = Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "heit0rgui_v9"
+gui.ResetOnSpawn = false
+gui.Parent = lp:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0,420,0,560)
+frame.Position = UDim2.new(0.5,-210,0.5,-280)
+frame.BackgroundColor3 = Color3.fromRGB(15,15,15)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0,12)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "heit0rgui v9"
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+
+local holder = Instance.new("Frame", frame)
+holder.Position = UDim2.new(0,0,0,45)
+holder.Size = UDim2.new(1,0,1,-45)
+holder.BackgroundTransparency = 1
+
+local layout = Instance.new("UIListLayout", holder)
+layout.Padding = UDim.new(0,8)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- FUNCTIONS
+local function makeBox(text)
+	local box = Instance.new("TextBox", holder)
+	box.Size = UDim2.new(0.9,0,0,32)
+	box.Text = "99978964397860"
+	box.PlaceholderText = text
+	box.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	box.TextColor3 = Color3.new(1,1,1)
+	box.Font = Enum.Font.Gotham
+	box.TextSize = 14
+	box.ClearTextOnFocus = false
+	Instance.new("UICorner", box).CornerRadius = UDim.new(0,6)
+	return box
+end
+
+local function makeButton(text, callback)
+	local btn = Instance.new("TextButton", holder)
+	btn.Size = UDim2.new(0.9,0,0,34)
+	btn.Text = text
+	btn.BackgroundColor3 = Color3.fromRGB(45,45,45)
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 14
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0,6)
+	btn.MouseButton1Click:Connect(callback)
+end
+
+-- INPUTS
+local decalBox = makeBox("Decal ID")
+local skyBox = makeBox("Skybox ID")
+local particleBox = makeBox("Particle ID")
+
+-- BUTTONS
+makeButton("Set Decal Spam", function()
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then
+			local d = Instance.new("Decal", v)
+			d.Texture = "rbxassetid://"..decalBox.Text
+		end
+	end
+end)
+
+makeButton("Set Skybox", function()
+	for _,v in pairs(Lighting:GetChildren()) do
+		if v:IsA("Sky") then v:Destroy() end
+	end
+	local sky = Instance.new("Sky", Lighting)
+	local id = "rbxassetid://"..skyBox.Text
+	sky.SkyboxBk,sky.SkyboxDn,sky.SkyboxFt = id,id,id
+	sky.SkyboxLf,sky.SkyboxRt,sky.SkyboxUp = id,id,id
+end)
+
+makeButton("Add Particles", function()
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then
+			local p = Instance.new("ParticleEmitter", v)
+			p.Texture = "rbxassetid://"..particleBox.Text
+			p.Rate = 20
+		end
+	end
+end)
+
+-- CLASSIC HINT
+makeButton("Classic Hint", function()
+	local hint = Instance.new("Hint")
+	hint.Text = "nga this game is got hacked"
+	hint.Parent = workspace
+	task.delay(6,function()
+		if hint then hint:Destroy() end
+	end)
+end)
+
+-- CLASSIC MESSAGE (NEW)
+makeButton("Classic Msg", function()
+	local msg = Instance.new("Message")
+	msg.Text = "team heit0rkidd is haxxing games"
+	msg.Parent = workspace
+	task.delay(6,function()
+		if msg then msg:Destroy() end
+	end)
+end)
+
+-- KILL YOU
+makeButton("Kill You", function()
+	local char = lp.Character
+	if char and char:FindFirstChild("Humanoid") then
+		char.Humanoid.Health = 0
+	end
+end)
+
+makeButton("Shutdown by heit0rkidd", function()
+	lp:Kick("Shutdown by heit0rkidd")
+end)
+
+makeButton("Respawn Yourself", function()
+	lp:LoadCharacter()
+end)
+
+makeButton("Execute heit0rgui v8", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/novonordesteloja80-art/heit0rgui-v8/refs/heads/main/Heit0rgui%20v8%20lua%20ai"))()
+end)
